@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>幸福童年幼儿园 · 大唐盛世 AI 新年换装</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+        "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top, #ffe0e3 0, #ffeedd 20%, #fdf6ff 45%, #f6f7fb 100%);
+      color: #222;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 26px auto 40px;
+      padding: 26px 22px 34px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .title-wrap {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(255, 163, 102, 0.16);
+      color: #ff6a3d;
+      margin-bottom: 10px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #ff6a3d;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      color: #e94b3c;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 2px;
+    }
+
+    .subtitle-small {
+      font-size: 12px;
+      color: #b19988;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+      align-items: stretch;
+    }
+
+    .left-panel,
+    .right-panel {
+      border-radius: 16px;
+      background: #fffaf5;
+      padding: 14px 14px 16px;
+      border: 1px solid rgba(255, 210, 180, 0.9);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .right-panel {
+      background: #fafbff;
+      border-color: rgba(229, 231, 255, 0.9);
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .panel-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffe9e0;
+      color: #e45b3c;
+    }
+
+    .panel-tag.blue {
+      background: #edf3ff;
+      color: #5570ff;
+    }
+
+    .step-label {
+      font-size: 13px;
+      margin-bottom: 6px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-index {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #ff7f50;
+      color: #fff;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-row {
+      margin-bottom: 14px;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #a07d68;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    input[type="file"] {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #f1ccaa;
+      background: #ffffff;
+      font-size: 13px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid #f1ccaa;
+    }
+
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      resize: vertical;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #f1ccaa;
+      font-size: 13px;
+      line-height: 1.6;
+      font-family: inherit;
+      background: #ffffff;
+      white-space: pre-wrap;
+    }
+
+    textarea:focus,
+    input[type="file"]:focus {
+      outline: none;
+      border-color: #ff7f50;
+      box-shadow: 0 0 0 2px rgba(255, 127, 80, 0.16);
+    }
+
+    .btn-row {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7f50, #ff4b7d);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(255, 75, 125, 0.25);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(255, 75, 125, 0.35);
+    }
+
+    .btn-secondary {
+      background: #f1f2f6;
+      color: #333;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e1e3ea;
+    }
+
+    .preview-block {
+      border-radius: 12px;
+      border: 1px dashed #e0e0ea;
+      padding: 8px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+      flex: 1;
+    }
+
+    .preview-block-header {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .preview-slider {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preview-slider-viewport {
+      position: relative;
+      overflow: hidden;
+      height: 260px;
+      border-radius: 10px;
+      background: #fafafa;
+    }
+
+    .preview-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.4s ease;
+    }
+
+    .preview-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .preview-inner img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .preview-slide-original {
+      transform: translateY(0);
+      z-index: 1;
+    }
+
+    .preview-slide-result {
+      transform: translateY(100%);
+      z-index: 2;
+    }
+
+    .preview-slider-viewport.show-result .preview-slide-original {
+      transform: translateY(-100%);
+    }
+
+    .preview-slider-viewport.show-result .preview-slide-result {
+      transform: translateY(0);
+    }
+
+    .preview-slide-original .preview-inner img {
+      max-height: 80%;
+    }
+
+    .preview-placeholder {
+      font-size: 12px;
+      color: #aaa;
+      text-align: center;
+      padding: 16px;
+      line-height: 1.6;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: #e0e0ea;
+      cursor: pointer;
+      transition: all 0.15s ease-out;
+    }
+
+    .slider-dot.active {
+      background: #ff7f50;
+      transform: scale(1.25);
+    }
+
+    .preview-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .right-footer {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #9a9a9a;
+      line-height: 1.6;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #999;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .progress-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out;
+    }
+
+    .progress-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .progress-box {
+      padding: 12px 16px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      min-width: 220px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      text-align: center;
+    }
+
+    .progress-text {
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: #444;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #f0f0f5;
+      overflow: hidden;
+    }
+
+    .progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff7f50, #ff4b7d);
+      transition: width 0.2s ease-out;
+    }
+
+    @media (max-width: 860px) {
+      .page {
+        margin: 14px;
+        padding: 18px 14px 24px;
+      }
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .preview-slider-viewport {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="title-wrap">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        幸福童年 · 新年特别活动 · 大唐盛世小小换装
+      </div>
+      <div class="title">幸福童年幼儿园 · 大唐盛世 AI 新年换装</div>
+      <div class="subtitle">上传小朋友照片，选择男孩 / 女孩，一键生成统一风格的唐风新年形象。</div>
+      <div class="subtitle-small">给每一位小朋友一张专属的「平安喜乐」新年形象照。</div>
+    </div>
+
+    <div class="layout">
+      <!-- 左侧：表单区域 -->
+      <div class="left-panel">
+        <div>
+          <div class="panel-title">
+            <span>填写换装信息</span>
+            <span class="panel-tag">步骤 1 ~ 3</span>
+          </div>
+
+          <!-- 上传 -->
+          <div class="form-row">
+            <div class="step-label">
+              <span class="step-index">1</span>
+              上传小朋友照片
+            </div>
+            <input type="file" id="photoInput" accept="image/*" />
+            <div class="hint">
+              建议选择光线均匀、表情自然的照片，支持全身照或大头照。
+            </div>
+          </div>
+
+          <!-- 性别 -->
+          <div class="form-row">
+            <div class="step-label">
+              <span class="step-index">2</span>
+              选择换装性别
+            </div>
+            <div class="radio-group">
+              <label>
+                <input type="radio" name="gender" value="boy" />
+                男孩形象
+              </label>
+              <label>
+                <input type="radio" name="gender" value="girl" />
+                女孩形象
+              </label>
+            </div>
+            <div class="hint">
+              选择男孩 / 女孩后，下方“补充说明”会自动填入对应的默认描述，你可以在此基础上微调。
+            </div>
+          </div>
+
+          <!-- 备注 -->
+          <div class="form-row">
+            <div class="step-label">
+              <span class="step-index">3</span>
+              补充说明（可选）
+            </div>
+            <textarea
+              id="noteInput"
+              placeholder="请选择男孩或女孩后，这里会自动出现默认说明；你也可以完全改写为自己的画面设定。"
+            ></textarea>
+            <div class="hint">
+              这段文字会和照片一起传给 AI，用于控制画面构图、灯光、服饰细节等。写得越清晰，生成结果越稳定。
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="generateBtn" class="btn-primary" disabled>
+            生成换装图片
+          </button>
+        </div>
+      </div>
+
+      <!-- 右侧：预览区域 -->
+      <div class="right-panel">
+        <div class="panel-title">
+          <span>效果预览与导出</span>
+          <span class="panel-tag blue">步骤 4</span>
+        </div>
+
+        <div class="preview-block">
+          <div class="preview-block-header">
+            <span>原始照片 / AI 换装效果</span>
+            <span style="font-size:11px;color:#b5b5b5;">下方小圆点可切换原图与换装图</span>
+          </div>
+
+          <div class="preview-slider">
+            <div class="preview-slider-viewport" id="sliderViewport">
+              <!-- 原始照片滑块 -->
+              <div class="preview-slide preview-slide-original">
+                <div class="preview-inner" id="originalPreview">
+                  <div class="preview-placeholder">
+                    还没有上传照片。<br />
+                    请先在左侧完成【步骤 1】上传小朋友的照片。
+                  </div>
+                </div>
+              </div>
+
+              <!-- AI 结果滑块 -->
+              <div class="preview-slide preview-slide-result">
+                <div class="preview-inner" id="resultPreview">
+                  <div class="preview-placeholder">
+                    生成完成后，这里将展示 AI 换装的新年形象。<br />
+                    若 AI 生成出问题，将暂时展示一张占位图，可尝试重新生成。
+                  </div>
+                </div>
+
+                <!-- 进度遮罩层 -->
+                <div class="progress-overlay" id="progressOverlay">
+                  <div class="progress-box">
+                    <div class="progress-text" id="progressText">
+                      正在生成换装图片… 0%
+                    </div>
+                    <div class="progress-bar">
+                      <div class="progress-bar-inner" id="progressBarInner"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 小圆点切换 -->
+            <div class="slider-dots">
+              <button class="slider-dot active" data-mode="original"></button>
+              <button class="slider-dot" data-mode="result"></button>
+            </div>
+          </div>
+
+          <!-- 重新生成 + 下载按钮 -->
+          <div class="preview-actions">
+            <button id="regenBtn" class="btn-secondary" disabled>重新生成</button>
+            <button id="downloadBtn" class="btn-secondary" disabled>下载高清图片</button>
+          </div>
+
+          <div class="right-footer">
+            · 下载的图片为 PNG 格式，文件名为“生成时间 + 原文件名”。<br />
+            · 下载好的照片在打印的时候调整成打印尺寸即可。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      适合制作新年贴纸、小朋友个人立牌、班级合影墙等活动物料使用。
+    </div>
+  </div>
+
+  <script>
+    const photoInput = document.getElementById("photoInput");
+    const originalPreview = document.getElementById("originalPreview");
+    const resultPreview = document.getElementById("resultPreview");
+    const generateBtn = document.getElementById("generateBtn");
+    const regenBtn = document.getElementById("regenBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const genderRadios = document.getElementsByName("gender");
+    const noteInput = document.getElementById("noteInput");
+
+    const sliderViewport = document.getElementById("sliderViewport");
+    const sliderDots = document.querySelectorAll(".slider-dot");
+
+    const progressOverlay = document.getElementById("progressOverlay");
+    const progressText = document.getElementById("progressText");
+    const progressBarInner = document.getElementById("progressBarInner");
+
+    let uploadedImageBase64 = "";
+    let originalFileName = "";
+    let currentSlideMode = "original";
+    let progressTimer = null;
+    let progressValue = 0;
+
+    // 男孩 / 女孩 默认描述文本（已替换为你提供的新版本）
+    const DEFAULT_BOY_NOTE = `
+方形杂志封面构图，8K超清照片感，全身人物在画面中，构图专业。背景为干净纯AI生成的红色摄影棚感背景，朦胧柔和，明亮通透，没有任何真实摄影器材、没有灯架、没有拍摄设备，只有柔和光线与节日氛围，多盏中式红灯笼自然分布，带少量新年装饰点缀：小烟花图案、云纹、祥云、红包图标，整体布局均衡和谐，干净不杂乱。
+画面左侧竖排写四个大字“平安喜乐”，字体巨大醒目但不遮挡人物，金色质感，磨砂金粉效果，真实金属反光，周围有自然光晕，与画面自然融合。
+人物是一位喜庆可爱的小男孩，正对镜头，温柔微笑，面光灯照得脸部清晰娇嫩，有头像写真的质感，眼神明亮快乐，姿态自然开心。右手高举一个红色中国结，姿势带有迎接新年的幸福感和仪式感。
+服饰：传统中国风男童身穿冬季唐装，马面裙式结构，整体为中国正红色，厚实绒面布料。斜襟交领设计，右压左，领口与袖口外沿使用白色毛绒包边。袖子纯红色，袖口有一圈金色瑞兽刺绣花纹，外层包一圈白色毛绒。上半身胸口至斜拼接处有古典宫殿、树木与祥云纹饰。裙摆为马面裙结构，中间有三道立体褶片，褶片上有明显的瑞兽、火焰和云纹，图案带有磨砂与仿古质感，主色为金色、橙色、红棕色，并带有少量灰蓝色点缀。整体风格庄重、有宫廷感。脚上穿红色圆头布鞋，鞋面有金色刺绣，与服饰风格一致，鞋帮也包裹一圈白色毛绒。
+整体画面喜庆、温暖、干净、高级感、没有杂物、没有蓝色灯光、没有摄影棚设备、无背景灯架。
+`.trim();
+
+    const DEFAULT_GIRL_NOTE = `
+方形杂志封面构图，8K超清照片感，全身人物在画面中，构图专业。背景为干净纯AI生成的红色摄影棚感背景，朦胧柔和，明亮通透，没有任何真实摄影器材、没有灯架、没有拍摄设备，只有柔和光线与节日氛围，多盏中式红灯笼自然分布，带少量新年装饰点缀：小烟花图案、云纹、祥云、红包图标，整体布局均衡和谐，干净不杂乱。
+画面左侧竖排写四个大字“平安喜乐”，字体巨大醒目但不遮挡人物，金色质感，磨砂金粉效果，真实金属反光，周围有自然光晕，与画面自然融合。
+人物是一位可爱喜庆的小女孩，正对镜头，温柔微笑，面光灯照得脸部清晰娇嫩，有头像写真级质感，眼神明亮快乐，姿态自然开心。右手高举一个红色中国结，姿势带有迎接新年的幸福感和仪式感。
+服饰：传统中国风女童冬季唐装，两层式服装。内层是红色长裙，外层为斗篷式披风，厚实毛呢质感。披风为A字型，大帽兜设计，帽沿与下摆全部包裹白色毛绒。前胸有蝴蝶结绑带，绑带下垂一条饰带，底部有白色毛球。披风左右对称位置有刺绣花枝图案，花朵为浅粉色，叶片为金色，刺绣精致。内层红色裙装长度与披风一致，作为衬托无明显花纹。脚穿红色圆头布鞋，鞋面绣有与披风一致的花枝图案，鞋帮也包裹一圈白色毛绒，整体少女感温柔喜庆。
+整体画面喜庆、温暖、干净、高级感、没有杂物、没有蓝色灯光、没有摄影棚设备、无背景灯架。
+`.trim();
+
+    // 性别切换 → 自动填充默认描述
+    Array.from(genderRadios).forEach((radio) => {
+      radio.addEventListener("change", (e) => {
+        if (e.target.value === "boy") {
+          noteInput.value = DEFAULT_BOY_NOTE;
+        } else if (e.target.value === "girl") {
+          noteInput.value = DEFAULT_GIRL_NOTE;
+        }
+      });
+    });
+
+    // 切换显示原图 / AI 图
+    function setSlide(mode) {
+      currentSlideMode = mode;
+      if (mode === "result") {
+        sliderViewport.classList.add("show-result");
+      } else {
+        sliderViewport.classList.remove("show-result");
+      }
+      sliderDots.forEach((dot) => {
+        dot.classList.toggle("active", dot.dataset.mode === mode);
+      });
+    }
+
+    sliderDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const mode = dot.dataset.mode;
+        setSlide(mode);
+      });
+    });
+
+    // 上传图片 → 本地预览
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) {
+        uploadedImageBase64 = "";
+        originalFileName = "";
+        originalPreview.innerHTML =
+          '<div class="preview-placeholder">还没有上传照片<br />请先在左侧选择一张小朋友的照片</div>';
+        generateBtn.disabled = true;
+        regenBtn.disabled = true;
+        downloadBtn.disabled = true;
+        setSlide("original");
+        return;
+      }
+
+      if (!file.type.startsWith("image/")) {
+        alert("请上传图片格式的文件（jpg / png 等）");
+        photoInput.value = "";
+        uploadedImageBase64 = "";
+        originalFileName = "";
+        originalPreview.innerHTML =
+          '<div class="preview-placeholder">文件格式不正确，请重新上传一张图片。</div>';
+        generateBtn.disabled = true;
+        regenBtn.disabled = true;
+        downloadBtn.disabled = true;
+        setSlide("original");
+        return;
+      }
+
+      originalFileName = file.name || "image";
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedImageBase64 = e.target.result;
+        originalPreview.innerHTML = `<img src="${uploadedImageBase64}" alt="原始图片"/>`;
+        generateBtn.disabled = false;
+        regenBtn.disabled = true;
+        downloadBtn.disabled = true;
+        setSlide("original");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // 进度条控制
+    function startProgress() {
+      progressValue = 0;
+      progressBarInner.style.width = "0%";
+      progressText.textContent = "正在生成换装图片… 0%";
+      progressOverlay.classList.add("show");
+
+      if (progressTimer) clearInterval(progressTimer);
+      progressTimer = setInterval(() => {
+        if (progressValue < 90) {
+          const step = Math.random() * 8 + 2;
+          progressValue = Math.min(90, progressValue + step);
+          progressBarInner.style.width = progressValue.toFixed(0) + "%";
+          progressText.textContent =
+            "正在生成换装图片… " + progressValue.toFixed(0) + "%";
+        }
+      }, 300);
+    }
+
+    function finishProgress(success = true) {
+      if (progressTimer) {
+        clearInterval(progressTimer);
+        progressTimer = null;
+      }
+      if (success) {
+        progressValue = 100;
+        progressBarInner.style.width = "100%";
+        progressText.textContent = "生成完成！100%";
+        setTimeout(() => {
+          progressOverlay.classList.remove("show");
+        }, 400);
+      } else {
+        progressOverlay.classList.remove("show");
+      }
+    }
+
+    // 公用生成函数
+    async function doGenerate() {
+      if (!uploadedImageBase64) {
+        alert("请先上传一张图片");
+        return;
+      }
+
+      const gender =
+        Array.from(genderRadios).find((r) => r.checked)?.value || "boy";
+      const note = noteInput.value.trim();
+
+      generateBtn.disabled = true;
+      regenBtn.disabled = true;
+      downloadBtn.disabled = true;
+      generateBtn.textContent = "生成中…";
+
+      // 点击生成后，直接切换到“AI 换装效果”滑块，让用户看到进度条
+      setSlide("result");
+
+      startProgress();
+      try {
+        const response = await fetch("/api/generate", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            image: uploadedImageBase64,
+            gender,
+            note,
+          }),
+        });
+
+        const data = await response.json();
+        console.log("后端返回：", data);
+
+        if (!data || !data.fakeImageUrl) {
+          alert("后端没有返回图片内容，请稍后重试");
+          finishProgress(false);
+          return;
+        }
+
+        resultPreview.innerHTML = `<img src="${data.fakeImageUrl}" alt="AI 换装结果" />`;
+        regenBtn.disabled = false;
+        downloadBtn.disabled = false;
+        setSlide("result");
+        finishProgress(true);
+      } catch (err) {
+        console.error(err);
+        alert("请求失败，稍后请重试");
+        finishProgress(false);
+      } finally {
+        generateBtn.disabled = false;
+        generateBtn.textContent = "生成换装图片";
+      }
+    }
+
+    generateBtn.addEventListener("click", () => {
+      doGenerate();
+    });
+
+    regenBtn.addEventListener("click", () => {
+      doGenerate();
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      const img = resultPreview.querySelector("img");
+      if (!img || !img.src) {
+        alert("当前还没有可下载的图片");
+        return;
+      }
+
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const y = now.getFullYear();
+      const m = pad(now.getMonth() + 1);
+      const d = pad(now.getDate());
+      const hh = pad(now.getHours());
+      const mm = pad(now.getMinutes());
+      const ss = pad(now.getSeconds());
+      const timestamp = `${y}${m}${d}_${hh}${mm}${ss}`;
+
+      const baseName = (originalFileName || "image").replace(/\.[^.]+$/, "");
+      const fileName = `${timestamp}_${baseName}.png`;
+
+      const a = document.createElement("a");
+      a.href = img.src;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+  </script>
+</body>
+</html>
